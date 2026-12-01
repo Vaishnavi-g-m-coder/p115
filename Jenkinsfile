@@ -2,7 +2,7 @@ pipeline {
 agent any
 
 environment {
-DOCKER_IMAGE = 'nehapmca/exp5repo'
+DOCKER_IMAGE = 'vaishnavigm04/demobook'
 DOCKER_CREDENTIALS = 'DockerHub_credentials'
 }
 
@@ -11,7 +11,7 @@ stages {
 stage('Checkout') {
 steps {
 git branch: 'main',
-url: 
+url:'https://github.com/Vaishnavi-g-m-coder/p115.git'
 }
 }
 
@@ -32,7 +32,7 @@ stage('Push Docker Image') {
 steps {
 withCredentials([
 usernamePassword(
-credentialsId: 'dockerhub_credentials',
+credentialsId: 'DockerHub_credentials',
 usernameVariable: 'DOCKER_USER',
 passwordVariable: 'DOCKER_PASS'
 )
