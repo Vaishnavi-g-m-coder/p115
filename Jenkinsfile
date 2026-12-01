@@ -4,6 +4,8 @@ agent any
 environment {
 DOCKER_IMAGE = 'vaishnavigm04/demobook'
 DOCKER_CREDENTIALS = 'DockerHub_credentials'
+
+   PATH = "C:/Users/MY PC/AppData/Local/Programs/DockerDesktop/resources/bin;${env.PATH}"
 }
 
 stages {
@@ -22,6 +24,16 @@ bat 'dir'
 }
 }
 
+
+stage('Check Docker') {
+    steps {
+        bat 'where.exe docker'
+        bat 'docker --version'
+        bat 'docker ps'
+    }
+}
+
+  
 stage('Build Docker Image') {
 steps {
 bat 'docker build -t %DOCKER_IMAGE%:latest .'
